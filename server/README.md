@@ -1,49 +1,25 @@
-A server app built using [Shelf](https://pub.dev/packages/shelf),
-configured to enable running with [Docker](https://www.docker.com/).
+# Bacheca Annunci Lavoro – Server
 
-This sample code handles HTTP GET requests to `/` and `/echo/<message>`
+Backend REST sviluppato in **Dart** con **Shelf** per il corso di **Enterprise Mobile Application Development 2026/2027**.
 
-# Running the sample
+Gestisce autenticazione delle aziende, pubblicazione e consultazione degli annunci di lavoro e ricezione delle candidature con upload dei CV (persistenza locale in `data/db.json` e `data/uploads/`).
 
-## Running with the Dart SDK
+## Avvio
 
-You can run the example with the [Dart SDK](https://dart.dev/get-dart)
-like this:
-
-```
-$ dart run bin/server.dart
-Server listening on port 8080
+Con Dart SDK:
+```bash
+dart pub get
+dart run bin/server.dart
 ```
 
-And then from a second terminal:
-```
-$ curl http://0.0.0.0:8080
-Hello, World!
-$ curl http://0.0.0.0:8080/echo/I_love_Dart
-I_love_Dart
-```
+Il server è in ascolto sulla porta `8080` (configurabile tramite variabile d'ambiente `PORT`; cartella dati configurabile tramite `DATA_DIR`).
 
-## Running with Docker
+## Endpoint principali
+* `GET /api/health` – Verifica stato del server.
+* `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` – Autenticazione aziende.
+* `GET /api/jobs`, `GET /api/jobs/<id>`, `POST /api/jobs`, `GET /api/my/jobs` – Gestione annunci.
+* `POST /api/jobs/<id>/applications`, `GET /api/jobs/<id>/applications`, `GET /api/applications/<id>/cv` – Candidature e download CV.
 
-If you have [Docker Desktop](https://www.docker.com/get-started) installed, you
-can build and run with the `docker` command:
-
-```
-$ docker build . -t myserver
-$ docker run -it -p 8080:8080 myserver
-Server listening on port 8080
-```
-
-And then from a second terminal:
-```
-$ curl http://0.0.0.0:8080
-Hello, World!
-$ curl http://0.0.0.0:8080/echo/I_love_Dart
-I_love_Dart
-```
-
-You should see the logging printed in the first terminal:
-```
-2021-05-06T15:47:04.620417  0:00:00.000158 GET     [200] /
-2021-05-06T15:47:08.392928  0:00:00.001216 GET     [200] /echo/I_love_Dart
-```
+## Autore
+* **Nome:** Stefano Gagliarde
+* **Matricola:** NF22500195

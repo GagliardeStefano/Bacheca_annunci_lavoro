@@ -1,0 +1,16 @@
+# https://dart.dev/tools/private-files
+# Created by `dart pub`
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+
+# Build, output AOT e coverage
+/build/
+/output/
+/coverage/
+doc/api/
+
+# Dati runtime locali e upload (creati automaticamente da JsonStorage)
+/data/
+

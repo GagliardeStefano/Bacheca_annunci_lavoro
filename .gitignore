@@ -1,0 +1,23 @@
+# IDE (Android Studio / IntelliJ / VS Code)
+.idea/
+*.iml
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# File temporanei e log globali
+*.log
+*.tmp
+*.swp
+
+# Variabili d'ambiente / segreti eventuali in radice
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
